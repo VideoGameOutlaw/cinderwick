@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/cinderwick", "crates/cinderwick-web"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/VideoGameOutlaw/cinderwick"
+
+[profile.release]
+opt-level = 3
+codegen-units = 4
+
+[profile.test]
+opt-level = 2

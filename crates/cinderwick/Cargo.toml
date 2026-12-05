@@ -1,0 +1,11 @@
+[package]
+name = "cinderwick"
+description = "An eBPF-style virtual machine with a static safety verifier, as a userspace study of the Linux verifier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "cinderwick"
+path = "src/main.rs"

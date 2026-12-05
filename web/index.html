@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderwick: an eBPF verifier you can watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Cinderwick</h1>
+  <p>An eBPF-style verifier in Rust, compiled to WebAssembly. Type eBPF assembly, then step through the verifier's walk: the type, tnum and ranges of every register after each instruction, and where pruning cut a path short.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="h-src">
+    <h2 id="h-src">Program</h2>
+    <div class="row">
+      <label for="example">Example</label>
+      <select id="example"></select>
+    </div>
+    <textarea id="src" aria-label="eBPF assembly" spellcheck="false" rows="14"></textarea>
+    <div class="row buttons">
+      <button id="verify" type="button">Verify</button>
+      <button id="run" type="button">Run on the packet</button>
+    </div>
+    <label for="packet">Packet bytes (hex)</label>
+    <textarea id="packet" rows="3" spellcheck="false"></textarea>
+    <p id="status" role="status" class="status">Loading the verifier...</p>
+    <pre id="runout" aria-label="Run result" class="out"></pre>
+  </section>
+  <section class="panel" aria-labelledby="h-walk">
+    <h2 id="h-walk">Verifier walk</h2>
+    <canvas id="timeline" height="56" aria-label="Timeline of verifier steps"></canvas>
+    <div class="row buttons">
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="nextprune" type="button">Next prune</button>
+    </div>
+    <input id="slider" type="range" min="0" max="0" value="0" aria-label="Step">
+    <p id="stepinfo" class="stepinfo"></p>
+    <div class="cols">
+      <ol id="listing" aria-label="Instructions" start="0"></ol>
+      <div id="regs" aria-label="Registers"></div>
+    </div>
+    <details>
+      <summary>Kernel-style log</summary>
+      <pre id="log" class="out"></pre>
+    </details>
+  </section>
+</main>
+<footer><p>A userspace study of the Linux eBPF verifier. Nothing here touches a kernel. <a href="https://github.com/VideoGameOutlaw/cinderwick">Source</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

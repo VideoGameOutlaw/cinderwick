@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+jobs:
+  rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace --release
+      - name: Planted bugs are caught by the soundness fuzzer
+        run: sh scripts/planted-bugs.sh
+      - name: Soundness fuzzing
+        run: |
+          ./target/release/cinderwick fuzz --programs 20000 --inputs 64 --seed 7
+      - name: Examples verify and run
+        run: |
+          for f in examples/*.s; do ./target/release/cinderwick verify "$f"; done
+          ./target/release/cinderwick run examples/call_and_trace.s
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the page
+        run: sh scripts/build-web.sh
+      - name: Browser tests
+        working-directory: web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
